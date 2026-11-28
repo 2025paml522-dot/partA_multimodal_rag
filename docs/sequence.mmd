@@ -1,0 +1,34 @@
+sequenceDiagram
+  autonumber
+  actor U as User
+  participant R as RAGSystem
+  participant G as DoS + Guardrails
+  participant M as Memory
+  participant RT as Retriever (Chroma+BM25)
+  participant P as Prompt (Jinja2+ontology)
+  participant L as Ollama LLM
+  U->>R: "What about public sector banks?" (session s1)
+  R->>G: DoS check + input_check(q)
+  alt injection / PII lookup / out-of-scope / rate limit
+    G-->>R: blocked(reason)
+    R-->>U: polite refusal (no LLM call)
+  end
+  R->>M: contextualize(s1, q)
+  M->>L: rewrite follow-up -> stand-alone question
+  L-->>M: "GNPA ratio of public sector banks in FSR 2025?"
+  R->>RT: retrieve(sq, hybrid_onto, k=5)
+  RT->>RT: route (topic=npa, modality=table) · dense + BM25 · RRF · boosts · modality cap
+  RT-->>R: hits[S1..S5] + best_dense
+  alt best_dense < 0.35
+    R-->>U: "I could not find evidence ..."
+  end
+  R->>P: build(jinja2, sq, sources, route)
+  P->>L: system(rules+sources with doc/page/modality) + question
+  L-->>R: answer with [S2] citation (+ tokens in/out)
+  R->>G: output_check(answer, sources)
+  alt no citation / ungrounded number
+    G-->>R: issues -> strict policy -> refusal
+  end
+  R->>M: add turn (cited doc -> filter for "this report")
+  R-->>U: answer + cited doc, page, modality · latency · tokens
+  Note over R: errors: Ollama timeout -> caught, returned as error field, parse failures of single docs logged in inventory, never stop ingestion

@@ -1,0 +1,5 @@
+qid,question,reference_answer,doc_id,page,modality,split,keywords
+q1,What was the GNPA ratio in March 2024?,2.8 per cent,rbi_fsr_2024,1,table,dev,2.8
+q2,What does the chart show about UPI volume?,131 bn in FY24,npci_upi_deck_2024,1,image,test,131
+q3,What is the repo rate decision?,unchanged at 6.50,rbi_mpr_2024,1,text,test,6.50
+q4,What is the CPI inflation projection for 2024-25?,4.5 per cent,rbi_mpr_2024,1,text,dev,4.5

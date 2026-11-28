@@ -1,0 +1,80 @@
+{
+  "iterations": [
+    {
+      "iteration": 0,
+      "change": "baseline (default instructions, no demos)",
+      "accepted": true,
+      "dev_score": 1.0,
+      "dev_correctness": 1.0,
+      "avg_in_tokens": 537.5,
+      "instructions": "Rules:\n1. Use ONLY the sources. Cite every claim with its tag, e.g. [S2].\n2. Copy numbers, units and periods exactly as written in the source.\n3. If the sources do not contain the answer, reply exactly: \"I could not find evidence for this in the document collection.\"\n4. Answer in at most 3 sentences.",
+      "examples": []
+    },
+    {
+      "iteration": 1,
+      "diagnosis": "mock",
+      "change": "mock + 2 bootstrapped demos",
+      "accepted": true,
+      "dev_score": 1.0,
+      "dev_correctness": 1.0,
+      "avg_in_tokens": 527.5,
+      "instructions": "Cite [S1]. I could not find evidence for this in the document collection.",
+      "examples": [
+        {
+          "question": "What was the GNPA ratio in March 2024?",
+          "answer": "Based on the context, see source [S2]."
+        },
+        {
+          "question": "What is the CPI inflation projection for 2024-25?",
+          "answer": "Based on the context, see source [S2]."
+        }
+      ]
+    }
+  ],
+  "best_dev_score": 1.0,
+  "test_baseline": {
+    "score": 1.0,
+    "variant": "optimized",
+    "n": 2,
+    "correctness": 1.0,
+    "faithfulness": 1.0,
+    "keyword_recall": 0.0,
+    "citation_acc": 0.0,
+    "avg_in_tokens": 495.0,
+    "avg_out_tokens": 10.0,
+    "p50_s": 0.02,
+    "p95_s": 0.02,
+    "refusals_or_blocked": 0,
+    "corr_text": 1.0,
+    "corr_image": 1.0
+  },
+  "test_optimized": {
+    "score": 1.0,
+    "variant": "optimized",
+    "n": 2,
+    "correctness": 1.0,
+    "faithfulness": 1.0,
+    "keyword_recall": 0.0,
+    "citation_acc": 1.0,
+    "avg_in_tokens": 486.0,
+    "avg_out_tokens": 10.0,
+    "p50_s": 0.021,
+    "p95_s": 0.022,
+    "refusals_or_blocked": 0,
+    "corr_text": 1.0,
+    "corr_image": 1.0
+  },
+  "final_prompt": {
+    "instructions": "Cite [S1]. I could not find evidence for this in the document collection.",
+    "examples": [
+      {
+        "question": "What was the GNPA ratio in March 2024?",
+        "answer": "Based on the context, see source [S2]."
+      },
+      {
+        "question": "What is the CPI inflation projection for 2024-25?",
+        "answer": "Based on the context, see source [S2]."
+      }
+    ]
+  }
+}

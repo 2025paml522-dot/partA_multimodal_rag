@@ -1,0 +1,52 @@
+chunking:
+  fixed:
+    overlap_chars: 200
+    size_chars: 1500
+  structure:
+    max_chars: 1100
+    min_chars: 200
+  table_rows_per_chunk: 15
+guardrails:
+  max_concurrent: 2
+  max_query_chars: 600
+  max_source_chars: 1200
+  output_policy: strict
+  rate_limit_per_min: 12
+ingest:
+  detect_vector_charts: true
+  enable_ocr: true
+  enable_vlm: false
+  max_images_per_doc: 40
+  min_chart_drawings: 25
+  min_image_px: 120
+  vlm_max_images: 150
+memory:
+  cache_similarity: 0.97
+  max_turns: 6
+ollama:
+  embed_models:
+    A: nomic-embed-text
+    B: mxbai-embed-large
+  host: http://localhost:11434
+  judge_llm: qwen3:8b
+  llm: qwen2.5:7b-instruct
+  num_ctx: 8192
+  seed: 42
+  temperature: 0.0
+  timeout_s: 180
+  vlm: qwen2.5vl:3b
+paths:
+  golden_set: D:\BITS\Semester2\GenerativeAI\assignment2\genai_a2_group7\partA_multimodal_rag\tests\_tmp\golden.csv
+  index_dir: D:\BITS\Semester2\GenerativeAI\assignment2\genai_a2_group7\partA_multimodal_rag\tests\_tmp\index
+  ontology: D:\BITS\Semester2\GenerativeAI\assignment2\genai_a2_group7\partA_multimodal_rag\ontology\ontology.yaml
+  raw_dir: D:\BITS\Semester2\GenerativeAI\assignment2\genai_a2_group7\partA_multimodal_rag\tests\_tmp\raw
+  results_dir: D:\BITS\Semester2\GenerativeAI\assignment2\genai_a2_group7\partA_multimodal_rag\tests\_tmp\results
+  work_dir: D:\BITS\Semester2\GenerativeAI\assignment2\genai_a2_group7\partA_multimodal_rag\tests\_tmp\work
+retrieval:
+  active_chunking: structure
+  active_embed: A
+  candidate_k: 30
+  min_dense_score: 0.05
+  per_modality_cap: 3
+  rrf_k: 60
+  top_k: 5

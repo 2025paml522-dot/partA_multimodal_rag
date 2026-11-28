@@ -1,0 +1,8 @@
+# E4 multi-turn script – one user turn per line. Replace with questions about YOUR corpus.
+# Turns 2-4 are follow-ups that only make sense with memory (pronouns / "this report" / "what about").
+What does the RBI Financial Stability Report say about the gross NPA ratio of scheduled commercial banks?
+How does that compare with the previous year?
+What about public sector banks?
+Does this report show a chart of it?
+What is the RBI's projection for CPI inflation for the current year?
+And what are the main risks to it?

@@ -1,0 +1,13 @@
+# Three-shot examples (one per modality). They demonstrate FORMAT only (cite + concise + refuse).
+# TODO (group): replace these with three real Q/A pairs from YOUR corpus taken from the DEV split
+# of the golden set (never from the TEST split).
+examples:
+  - question: "What reason did the central bank give for keeping the policy rate unchanged?"
+    context: "[S1] (RBI | monetary_policy_report | 2024 | mpr_apr2024 p.3 | text)\nThe MPC kept the policy repo rate unchanged at 6.50 per cent to ensure inflation progressively aligns to the target while supporting growth."
+    answer: "It kept the repo rate unchanged at 6.50 per cent so that inflation progressively aligns with the target while supporting growth [S1]."
+  - question: "What was the gross NPA ratio of scheduled commercial banks in March 2024?"
+    context: "[S1] (RBI | financial_stability_report | 2024 | fsr_jun2024 p.22 | table)\nTable: Asset quality of SCBs\n| Indicator | Mar-23 | Mar-24 |\n|---|---|---|\n| GNPA ratio (%) | 3.9 | 2.8 |"
+    answer: "The GNPA ratio of scheduled commercial banks was 2.8 per cent in March 2024 (down from 3.9 per cent in March 2023) [S1]."
+  - question: "What does the chart on UPI transactions show?"
+    context: "[S1] (NPCI | speech_or_presentation | 2024 | upi_deck p.5 | image)\n[Chart] Chart 5: UPI transaction volume (billion)\nText in image (OCR): FY21 22 FY22 46 FY23 84 FY24 131"
+    answer: "The chart shows UPI transaction volume rising every year, from about 22 billion in FY21 to about 131 billion in FY24 [S1]."

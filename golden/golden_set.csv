@@ -1,0 +1,2 @@
+qid,question,reference_answer,doc_id,page,modality,split,keywords
+EXAMPLE-1,"(replace) What was the GNPA ratio of scheduled commercial banks in March 2025 according to the FSR?","(replace) <answer copied from the page>",<file stem without .pdf>,22,table,dev,"<number1>;<number2>"

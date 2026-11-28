@@ -1,0 +1,40 @@
+{
+  "documents": 3,
+  "pdf": 2,
+  "pptx": 1,
+  "pages": 6,
+  "text_blocks": 12,
+  "tables": 3,
+  "images": 3,
+  "vector_charts": 1,
+  "scanned_pages": 0,
+  "ocr_chars": 161,
+  "images_dup_skipped": 0,
+  "docs_with_tables": 3,
+  "docs_with_images_or_charts": 3,
+  "failed_docs": 0,
+  "by_doc_type": {
+    "speech_or_presentation": 1,
+    "financial_stability_report": 1,
+    "monetary_policy_report": 1
+  },
+  "by_publisher": {
+    "RBI": 2,
+    "NPCI": 1
+  },
+  "parse_seconds_total": 8.9,
+  "chunks_fixed": {
+    "total": 11,
+    "image": 4,
+    "text": 4,
+    "table": 3,
+    "avg_chars": 139
+  },
+  "chunks_structure": {
+    "total": 11,
+    "image": 4,
+    "text": 4,
+    "table": 3,
+    "avg_chars": 148
+  }
+}

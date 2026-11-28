@@ -1,0 +1,4 @@
+doc_id,file,kind,pages,text_blocks,tables,images,vector_charts,scanned_pages,images_dup_skipped,images_empty,ocr_chars,chars,error,title,parse_s,doc_type,publisher,year,doc_topics,sensitivity
+npci_upi_deck_2024,npci_upi_deck_2024.pptx,pptx,2,2,1,1,1,0,0,0,42,0,,,3.19,speech_or_presentation,NPCI,0,"['payments_digital', 'macro_growth']",public
+rbi_fsr_2024,rbi_fsr_2024.pdf,pdf,2,5,1,1,0,0,0,1,68,371,,,3.78,financial_stability_report,RBI,2024,"['npa_asset_quality', 'banking_credit', 'regulation_compliance', 'macro_growth']",public
+rbi_mpr_2024,rbi_mpr_2024.pdf,pdf,2,5,1,1,0,0,0,1,51,331,,,1.92,monetary_policy_report,RBI,2024,"['inflation', 'monetary_policy', 'banking_credit', 'macro_growth']",public

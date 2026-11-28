@@ -1,0 +1,27 @@
+# Corpus seed list – Indian banking / finance / regulatory publications (PUBLIC documents only).
+# Owner: Navneet. Target: 110-130 distinct files so a few failures still leave >= 100.
+# Mix we want (for the "variety" mark): reports with TABLES, chart-heavy publications (IMAGES/charts),
+# and slide decks (investor / analyst presentations, PPTX where available).
+#
+# These listing pages could not be test-crawled from the build machine, and several government sites
+# use JavaScript/ASP.NET forms. If "crawl" finds 0 links, open the page in a browser and save PDFs
+# manually into data/raw/  (then run:  python corpus/download_corpus.py --check).
+#
+# Suggested quota
+#   RBI Bulletin articles (each article is its own PDF, chart + table rich) ........ ~40
+#   RBI Monetary Policy Report / Financial Stability Report / Annual Report chapters .. ~20
+#   RBI Report on Trend & Progress, Payment System reports, Handbook tables ........... ~10
+#   SEBI Bulletin / Annual Report / Handbook of statistics ............................ ~15
+#   NPCI / payments statistics PDFs ................................................... ~5
+#   Listed-bank quarterly investor presentations (SBI, HDFC Bank, ICICI, Axis, Kotak,
+#   BoB, PNB ...) – slide decks as PDF or PPTX, chart heavy ........................... ~20
+#   Economic Survey chapters (Ministry of Finance) .................................... ~10
+
+crawl https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx
+crawl https://www.rbi.org.in/Scripts/AnnualReportPublications.aspx
+crawl https://www.rbi.org.in/Scripts/PublicationReportDetails.aspx
+crawl https://www.sebi.gov.in/reports-and-statistics/publications.html
+crawl https://www.indiabudget.gov.in/economicsurvey/
+
+# Add direct file links below (one per line), e.g. bank investor presentations:
+# https://<bank-ir-site>/.../Analyst_Presentation_Q2FY26.pdf

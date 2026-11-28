@@ -1,0 +1,35 @@
+classDiagram
+  class Parser { +parse(path) elements, stats
+                 +parse_pdf(path) +parse_pptx(path)
+                 -_image_element(...) }
+  class Chunker { <<module chunk.py>> +chunk_elements(els, strategy, cfg) list~Chunk~ }
+  class Ontology { <<module ontology.py>> +doc_metadata(file,title,text) dict
+                   +route_query(q) Route +topics_for(text) list }
+  class Index { +embed_key +strategy +build() int +load()
+                +dense(q,k,where) list +sparse(q,k,modality) list }
+  class Retriever { +retrieve(q, mode, k, filters) RetrievalResult }
+  class ConversationMemory { +add(session,q,sq,a,sources) +contextualize(session,q,client) (sq, filters, usage) }
+  class SemanticCache { +get(emb) dict +put(emb,value) }
+  class DoSGuard { +check(session,q) (ok,reason) +acquire() +release() }
+  class Guardrails { <<module>> +input_check(q) dict +output_check(answer, sources) dict +mask_pii(t) }
+  class Prompts { <<module>> +build(variant,q,sources,route) messages
+                  VARIANTS: zero_shot, fstring, three_shot, jinja2, react, create, optimized, naive_pages }
+  class OllamaClient { +chat(msgs, model, ...) LLMResult +embed(texts, model) }
+  class RAGSystem { +answer(query, session, variant, mode, guards, use_memory, use_cache) Answer }
+  class Evaluate { <<module>> +retrieval_eval() +answer_eval() +agreement() +synthetic_qa()
+                   +consistency() +guard_overhead() +guardrail_tests() +failure_candidates() }
+  class Optimizer { <<module optimize.py>> +optimize(rag, iterations) log }
+  Parser --> Chunker
+  Chunker --> Ontology
+  Index --> OllamaClient
+  Retriever --> Index
+  Retriever --> Ontology
+  RAGSystem --> Retriever
+  RAGSystem --> ConversationMemory
+  RAGSystem --> SemanticCache
+  RAGSystem --> DoSGuard
+  RAGSystem --> Guardrails
+  RAGSystem --> Prompts
+  RAGSystem --> OllamaClient
+  Evaluate --> RAGSystem
+  Optimizer --> Evaluate

@@ -1,0 +1,67 @@
+# Metadata ontology for the Indian finance / regulatory corpus (Task A5, E9)
+# Used in three places:
+#   1. ingestion  -> every chunk is tagged with these fields (src/mmrag/ingest/metadata.py)
+#   2. retrieval  -> the query router maps a question to filters on doc_type/topic/modality
+#   3. prompting  -> Jinja2 template prints the ontology fields of each source as placeholders
+version: 1.0.0
+
+fields:
+  doc_id:      {type: string, desc: "file stem, unique"}
+  doc_type:    {type: enum, values: [annual_report, monetary_policy_report, financial_stability_report,
+                                     bulletin_article, statistical_publication, circular_or_notification,
+                                     investor_presentation, speech_or_presentation, research_paper, other]}
+  publisher:   {type: enum, values: [RBI, SEBI, NPCI, NSE, BSE, MoF, IRDAI, PFRDA, company, other]}
+  topic:       {type: multi_enum, values: [inflation, monetary_policy, banking_credit, npa_asset_quality,
+                                           payments_digital, capital_markets, forex_external_sector,
+                                           fiscal_government, insurance_pension, financial_inclusion,
+                                           regulation_compliance, macro_growth]}
+  modality:    {type: enum, values: [text, table, image]}
+  page:        {type: int, desc: "1-based page or slide number"}
+  section:     {type: string, desc: "nearest heading above the chunk"}
+  year:        {type: int, desc: "publication / reference year, regex from title or text"}
+  sensitivity: {type: enum, values: [public], desc: "corpus is public by construction; anything else is rejected at ingestion"}
+
+# filename / title keywords -> doc_type (first match wins)
+doc_type_rules:
+  annual_report: ["annual report", "annual_report", "annualreport", " ar "]
+  monetary_policy_report: ["monetary policy report", "mpr", "monetary policy statement"]
+  financial_stability_report: ["financial stability", "fsr"]
+  bulletin_article: ["bulletin"]
+  statistical_publication: ["handbook", "statistic", "database", "data on"]
+  circular_or_notification: ["circular", "master direction", "notification", "guidelines"]
+  investor_presentation: ["investor presentation", "earnings presentation", "analyst presentation", "investor"]
+  speech_or_presentation: ["speech", "presentation", "deck", "slides", ".pptx"]
+  research_paper: ["working paper", "wps", "drg", "study", "paper"]
+
+publisher_rules:
+  RBI: ["rbi", "reserve bank"]
+  SEBI: ["sebi", "securities and exchange board"]
+  NPCI: ["npci", "upi"]
+  NSE: ["nse", "national stock exchange"]
+  BSE: ["bse", "bombay stock exchange"]
+  MoF: ["ministry of finance", "economic survey", "union budget"]
+  IRDAI: ["irdai", "insurance regulatory"]
+  PFRDA: ["pfrda", "pension fund"]
+
+# keyword lexicon -> topic (used for chunk tagging AND for query routing)
+topic_lexicon:
+  inflation: [inflation, cpi, wpi, price index, food prices, core inflation]
+  monetary_policy: [repo, reverse repo, policy rate, mpc, liquidity, crr, slr, sdf, msf, transmission]
+  banking_credit: [credit growth, bank credit, deposits, lending, advances, scheduled commercial bank, scb, casa]
+  npa_asset_quality: [npa, gnpa, nnpa, non-performing, asset quality, provision coverage, stressed assets, slippage, write-off]
+  payments_digital: [upi, payment system, digital payment, neft, rtgs, imps, card, cbdc, e-rupee, fintech]
+  capital_markets: [equity, mutual fund, ipo, sebi, market capitalisation, fpi, derivatives, nifty, sensex, aum]
+  forex_external_sector: [forex, foreign exchange reserves, current account, rupee, exchange rate, remittance, external debt, fdi]
+  fiscal_government: [fiscal deficit, government borrowing, g-sec, budget, tax revenue, debt-gdp]
+  insurance_pension: [insurance, premium, pension, nps, irdai]
+  financial_inclusion: [financial inclusion, jan dhan, pmjdy, microfinance, priority sector, msme]
+  regulation_compliance: [regulation, compliance, circular, master direction, kyc, aml, basel, capital adequacy, crar]
+  macro_growth: [gdp, growth, gva, output gap, investment, consumption, iip]
+
+# query cue words -> modality preference for routing (soft boost, never a hard filter)
+modality_cues:
+  table: [table, how much, how many, what was the, value, percent, per cent, ratio, rate in, figure for, amount, crore, lakh, compare, versus, vs]
+  image: [chart, graph, figure, diagram, trend, plotted, shown, image, slide, picture, illustrated, flow]
+
+# what the prompt receives for each retrieved source (Jinja2 placeholders)
+prompt_fields: [doc_id, doc_type, publisher, year, page, modality, section]

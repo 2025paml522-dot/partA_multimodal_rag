@@ -1,0 +1,57 @@
+# Part A – Multimodal RAG over Indian finance/regulatory documents (Group 7)
+# Every path is relative to the partA_multimodal_rag folder.
+
+paths:
+  raw_dir: data/raw                 # put the 100+ PDFs / PPTX here
+  work_dir: data/work               # parsed elements, crops, chunks
+  index_dir: data/index             # Chroma + BM25
+  results_dir: results
+  ontology: ontology/ontology.yaml
+  golden_set: golden/golden_set.csv
+
+ollama:
+  host: http://localhost:11434
+  llm: qwen2.5:7b-instruct          # generation model (use qwen2.5:3b-instruct on an 8 GB laptop)
+  judge_llm: qwen3:8b               # LLM-as-judge / optimiser (different model from generator)
+  vlm: qwen2.5vl:3b                 # optional image captioning at ingestion time (set enable_vlm false to skip)
+  embed_models:                     # E2 compares these two
+    A: nomic-embed-text
+    B: mxbai-embed-large
+  seed: 42
+  temperature: 0.0
+  num_ctx: 8192
+  timeout_s: 180
+
+ingest:
+  min_image_px: 120                 # ignore logos/icons smaller than this (either side)
+  max_images_per_doc: 40
+  enable_ocr: true                  # RapidOCR (pip, CPU) – text inside images/charts
+  enable_vlm: false                 # turn on if you have time/GPU; captions are cached
+  vlm_max_images: 150               # cap for the whole corpus
+  detect_vector_charts: true        # PyMuPDF drawing clusters -> crop -> OCR (layout detection)
+  min_chart_drawings: 25
+
+chunking:                           # E2 compares these two strategies
+  fixed:      {size_chars: 1500, overlap_chars: 200}
+  structure:  {max_chars: 1100, min_chars: 200}
+  table_rows_per_chunk: 15
+
+retrieval:
+  active_embed: A
+  active_chunking: structure
+  top_k: 5                          # chunks sent to the LLM
+  candidate_k: 30                   # per retriever before fusion
+  rrf_k: 60
+  min_dense_score: 0.35             # below this for all hits -> "no evidence" refusal
+  per_modality_cap: 3               # fusion keeps at most N chunks of one modality
+
+memory:
+  max_turns: 6
+  cache_similarity: 0.97            # semantic answer cache threshold
+
+guardrails:
+  max_query_chars: 600
+  rate_limit_per_min: 12            # token bucket per session (DoS)
+  max_concurrent: 2
+  output_policy: strict             # strict = replace an uncited/ungrounded answer with a refusal; flag = keep + mark
+  max_source_chars: 1200            # each retrieved chunk is truncated to this before prompting

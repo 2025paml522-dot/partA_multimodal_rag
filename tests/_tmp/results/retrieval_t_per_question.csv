@@ -1,0 +1,17 @@
+embed,chunking,mode,qid,modality,first_hit_rank,top_hits
+A,structure,text_dense,q1,table,2,rbi_mpr_2024 p1 text ; rbi_fsr_2024 p1 text ; rbi_fsr_2024 p2 text
+A,structure,text_dense,q2,image,,rbi_mpr_2024 p1 text ; rbi_mpr_2024 p2 text ; rbi_fsr_2024 p1 text
+A,structure,text_dense,q3,text,1,rbi_mpr_2024 p1 text ; rbi_fsr_2024 p1 text ; rbi_mpr_2024 p2 text
+A,structure,text_dense,q4,text,1,rbi_mpr_2024 p1 text ; rbi_mpr_2024 p2 text ; rbi_fsr_2024 p1 text
+A,structure,dense,q1,table,3,rbi_mpr_2024 p1 text ; rbi_mpr_2024 p1 table ; rbi_fsr_2024 p1 text
+A,structure,dense,q2,image,1,npci_upi_deck_2024 p1 image ; npci_upi_deck_2024 p2 table ; rbi_mpr_2024 p1 text
+A,structure,dense,q3,text,1,rbi_mpr_2024 p1 text ; rbi_fsr_2024 p1 text ; rbi_mpr_2024 p2 text
+A,structure,dense,q4,text,1,rbi_mpr_2024 p1 text ; rbi_mpr_2024 p1 table ; rbi_mpr_2024 p2 text
+A,structure,hybrid,q1,table,4,rbi_mpr_2024 p1 text ; rbi_fsr_2024 p2 text ; rbi_fsr_2024 p2 image
+A,structure,hybrid,q2,image,1,npci_upi_deck_2024 p1 image ; npci_upi_deck_2024 p2 table ; rbi_mpr_2024 p2 text
+A,structure,hybrid,q3,text,1,rbi_mpr_2024 p1 text ; rbi_fsr_2024 p1 text ; rbi_mpr_2024 p2 text
+A,structure,hybrid,q4,text,1,rbi_mpr_2024 p1 text ; rbi_mpr_2024 p1 table ; rbi_mpr_2024 p2 text
+A,structure,hybrid_onto,q1,table,1,rbi_fsr_2024 p1 table ; rbi_fsr_2024 p2 text ; rbi_fsr_2024 p2 image
+A,structure,hybrid_onto,q2,image,1,npci_upi_deck_2024 p1 image ; npci_upi_deck_2024 p2 table ; rbi_mpr_2024 p2 image
+A,structure,hybrid_onto,q3,text,1,rbi_mpr_2024 p1 text ; rbi_fsr_2024 p1 text ; rbi_mpr_2024 p2 text
+A,structure,hybrid_onto,q4,text,1,rbi_mpr_2024 p1 text ; rbi_mpr_2024 p1 table ; rbi_mpr_2024 p2 text

@@ -1,0 +1,38 @@
+flowchart TB
+  subgraph ING["Ingestion path (offline, once)"]
+    A[100+ PDFs / PPTX<br/>RBI · SEBI · NPCI · bank decks] --> B{Parser}
+    B --> T[Text elements<br/>PyMuPDF blocks + headings<br/>PPTX text + notes]
+    B --> TB[Table elements<br/>find_tables -> markdown<br/>PPTX tables, native chart data]
+    B --> IM[Image crops<br/>raster images, PPTX pictures]
+    B --> VC[Vector-chart crops<br/>drawing clusters = layout detection]
+    IM & VC --> OCR[RapidOCR<br/>+ optional VLM caption<br/>+ nearby caption]
+    T & TB & OCR --> CH[Chunker<br/>fixed / structure-aware]
+    CH --> MD[Ontology tagger<br/>doc_type · publisher · year · topics · modality · page]
+    MD --> EMB[Ollama embeddings<br/>nomic-embed-text / mxbai]
+    EMB --> VS[(Chroma vector store<br/>cosine + metadata)]
+    MD --> BM[(BM25 index)]
+  end
+  subgraph QRY["Query path (online)"]
+    U[User] --> DOS[DoS guard<br/>rate limit · length · flood · concurrency]
+    DOS --> IG[Input guardrail<br/>injection · PII mask · out-of-scope]
+    IG --> MEM[Conversation memory<br/>follow-up rewrite · doc filter]
+    MEM --> CACHE{Semantic cache}
+    CACHE -->|miss| RT[Ontology router<br/>topic · modality · publisher · year]
+    RT --> HR[Hybrid retrieval<br/>dense + BM25 -> RRF -> boosts -> modality cap]
+    VS & BM --> HR
+    HR --> EV{Evidence ≥ threshold?}
+    EV -->|no| REF[Refusal]
+    EV -->|yes| CA[Context assembly<br/>top-5 chunks, S1..S5 tags]
+    CA --> PR[Prompt variant<br/>Jinja2 + ontology fields]
+    PR --> LLM[Ollama LLM<br/>qwen2.5:7b · temp 0 · seed 42]
+    LLM --> OG[Output guardrail<br/>citation · numeric grounding · PII]
+    OG --> ANS[Answer + citations<br/>doc · page · modality]
+    ANS --> MEM
+    CACHE -->|hit| ANS
+  end
+  subgraph EVAL["Evaluation & self-improvement"]
+    GS[Golden set ≥30 Q] --> E[Metrics: Recall@k · MRR · correctness · faithfulness · tokens · P50/P95 · consistency]
+    SYN[Synthetic Q from chunks] --> E
+    E --> OPT[Critique-and-rewrite + bootstrapped few-shot<br/>dev split -> held-out test]
+    OPT --> PR
+  end
