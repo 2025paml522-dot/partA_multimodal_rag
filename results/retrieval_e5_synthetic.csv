@@ -1,0 +1,2 @@
+embed,chunking,mode,n,MRR@5,Recall@1,Recall@3,Recall@5,R@5_text,R@5_table,R@5_image
+A:nomic-embed-text,structure,hybrid_onto,30,0.412,0.2,0.567,0.767,0.8,0.6,0.9

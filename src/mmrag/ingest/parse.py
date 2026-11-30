@@ -18,7 +18,7 @@ import statistics
 import time
 from pathlib import Path
 
-import fitz  # PyMuPDF
+import pymupdf as fitz  # PyMuPDF
 
 CAPTION_RE = re.compile(r"^\s*(chart|figure|fig\.?|exhibit|graph|table|diagram)\s*[\w.\-:]*", re.I)
 

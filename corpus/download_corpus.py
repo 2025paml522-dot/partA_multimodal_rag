@@ -94,7 +94,7 @@ def download(sources: Path, max_per_seed: int, delay: float):
 
 
 def check():
-    import fitz
+    import pymupdf as fitz
     files = sorted(p for p in RAW.rglob("*") if p.suffix.lower() in (".pdf", ".pptx"))
     hashes, dups, pages = {}, [], 0
     for p in files:

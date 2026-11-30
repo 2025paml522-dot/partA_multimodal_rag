@@ -1,0 +1,49 @@
+{
+  "documents": 128,
+  "pdf": 128,
+  "pptx": 0,
+  "pages": 2669,
+  "text_blocks": 61721,
+  "tables": 867,
+  "images": 74,
+  "vector_charts": 545,
+  "scanned_pages": 10,
+  "ocr_chars": 317647,
+  "images_dup_skipped": 0,
+  "docs_with_tables": 111,
+  "docs_with_images_or_charts": 43,
+  "failed_docs": 0,
+  "by_doc_type": {
+    "other": 92,
+    "bulletin_article": 12,
+    "annual_report": 7,
+    "research_paper": 6,
+    "monetary_policy_report": 6,
+    "statistical_publication": 2,
+    "speech_or_presentation": 2,
+    "financial_stability_report": 1
+  },
+  "by_publisher": {
+    "RBI": 62,
+    "MoF": 31,
+    "other": 28,
+    "NSE": 5,
+    "NPCI": 1,
+    "BSE": 1
+  },
+  "parse_seconds_total": 6383.8,
+  "chunks_fixed": {
+    "total": 4492,
+    "text": 3113,
+    "table": 883,
+    "image": 496,
+    "avg_chars": 1032
+  },
+  "chunks_structure": {
+    "total": 6500,
+    "text": 5121,
+    "table": 883,
+    "image": 496,
+    "avg_chars": 688
+  }
+}

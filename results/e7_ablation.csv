@@ -1,0 +1,5 @@
+variant,n,correctness,faithfulness,keyword_recall,citation_acc,avg_in_tokens,avg_out_tokens,p50_s,p95_s,refusals_or_blocked,corr_text,corr_table,corr_image
+zero_shot,16,0.727,0.818,0.5,0.625,809.8,71.5,112.252,177.961,4,1.0,1.0,0.25
+fstring,16,0.769,0.769,0.448,0.562,1019.9,38.7,89.584,790.43,3,0.833,0.667,0.75
+three_shot,16,0.769,0.769,0.406,0.5,1383.8,38.5,120.711,176.964,5,0.8,0.75,0.75
+jinja2,16,0.5,0.562,0.354,0.375,1036.6,37.6,135.132,183.283,5,0.667,0.6,0.2

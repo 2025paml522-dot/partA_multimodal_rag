@@ -1,8 +1,8 @@
 # E4 multi-turn script – one user turn per line. Replace with questions about YOUR corpus.
 # Turns 2-4 are follow-ups that only make sense with memory (pronouns / "this report" / "what about").
-What does the RBI Financial Stability Report say about the gross NPA ratio of scheduled commercial banks?
-How does that compare with the previous year?
-What about public sector banks?
-Does this report show a chart of it?
-What is the RBI's projection for CPI inflation for the current year?
-And what are the main risks to it?
+What was the GNPA ratio of scheduled commercial banks in September 2025?
+How does that compare with its peak?
+What about the NNPA ratio?
+What was mean CPI inflation in 2025-26?
+What was the maximum that year?
+Does the report show a chart of food prices?

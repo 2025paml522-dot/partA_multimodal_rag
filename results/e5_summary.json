@@ -1,0 +1,57 @@
+{
+  "golden_answer_metrics": {
+    "variant": "jinja2",
+    "n": 34,
+    "correctness": 0.423,
+    "faithfulness": 0.538,
+    "keyword_recall": 0.284,
+    "citation_acc": 0.324,
+    "avg_in_tokens": 875.2,
+    "avg_out_tokens": 31.3,
+    "p50_s": 159.576,
+    "p95_s": 190.346,
+    "refusals_or_blocked": 13,
+    "corr_text": 0.6,
+    "corr_table": 0.625,
+    "corr_image": 0.0
+  },
+  "auto_vs_golden_agreement": {
+    "n": 25,
+    "agreement": 0.84,
+    "cohen_kappa": 0.675,
+    "golden_pass_rate": 0.44,
+    "auto_pass_rate": 0.44,
+    "auto_says_pass_golden_fail": 2,
+    "auto_says_fail_golden_pass": 2
+  },
+  "retrieval_golden": [
+    {
+      "embed": "A:nomic-embed-text",
+      "chunking": "structure",
+      "mode": "hybrid_onto",
+      "n": 34,
+      "MRR@5": 0.478,
+      "Recall@1": 0.294,
+      "Recall@3": 0.647,
+      "Recall@5": 0.735,
+      "R@5_text": 0.692,
+      "R@5_table": 0.818,
+      "R@5_image": 0.7
+    }
+  ],
+  "retrieval_synthetic": [
+    {
+      "embed": "A:nomic-embed-text",
+      "chunking": "structure",
+      "mode": "hybrid_onto",
+      "n": 30,
+      "MRR@5": 0.412,
+      "Recall@1": 0.2,
+      "Recall@3": 0.567,
+      "Recall@5": 0.767,
+      "R@5_text": 0.8,
+      "R@5_table": 0.6,
+      "R@5_image": 0.9
+    }
+  ]
+}
