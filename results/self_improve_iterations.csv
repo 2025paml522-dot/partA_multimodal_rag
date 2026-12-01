@@ -1,0 +1,5 @@
+iteration,change,accepted,dev_score,dev_correctness,avg_in_tokens,diagnosis
+0,"baseline (default instructions, no demos)",True,0.35,0.353,1236.1,
+1,Clarify document access and question interpretation. + 2 bootstrapped demos,True,0.4611,0.444,1342.1,"The system is either not accessing the correct documents or misinterpreting the questions, leading to incorrect or missing answers."
+2,Clarify document access and search procedures. + 2 bootstrapped demos,False,0.425,0.441,1343.1,The common cause is that the system is not searching the documents effectively or not accessing the correct documents.
+3,Clarify the need to thoroughly search all provided documents. + 2 bootstrapped demos,True,0.4806,0.472,1342.1,The common cause is that the system is not searching the documents effectively or is missing relevant documents.

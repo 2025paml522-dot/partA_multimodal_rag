@@ -1,0 +1,6 @@
+qid,identical_retrieval_share,identical_answer_share,distinct_answers
+TA01,1.0,0.8,2
+TA03,1.0,1.0,1
+TA05,1.0,0.8,2
+TA06,1.0,1.0,1
+TA07,1.0,1.0,1

@@ -1,0 +1,13 @@
+{
+  "instructions": "Rules:\n1. Use ONLY the sources. Cite every claim with its tag, e.g. [S2].\n2. Copy numbers, units and periods exactly as written in the source.\n3. If the sources do not contain the answer, reply exactly: 'I could not find evidence for this in the document collection.'\n4. Ensure you have thoroughly searched all provided documents and interpreted questions accurately.\n5. Answer in at most 3 sentences.",
+  "examples": [
+    {
+      "question": "What was the mean CPI headline inflation in 2025-26 according to Table II.3.2?",
+      "answer": "The mean CPI headline inflation in 2025-26 was 2.1%. [S2]"
+    },
+    {
+      "question": "In the Economic Survey's list of abbreviations, what does e-NWR stand for?",
+      "answer": "e-NWR stands for Electronic Negotiable Warehouse Receipt [S2]."
+    }
+  ]
+}

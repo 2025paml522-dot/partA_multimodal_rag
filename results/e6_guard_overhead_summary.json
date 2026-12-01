@@ -1,0 +1,8 @@
+{
+  "guard_total_s_mean": 0.0049,
+  "guard_total_s_max": 0.0218,
+  "e2e_p50_with_guards": 11.952,
+  "e2e_p95_with_guards": 14.219,
+  "e2e_p50_without": 12.319,
+  "e2e_p95_without": 13.755
+}

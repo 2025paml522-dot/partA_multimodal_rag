@@ -1,0 +1,122 @@
+{
+  "iterations": [
+    {
+      "iteration": 0,
+      "change": "baseline (default instructions, no demos)",
+      "accepted": true,
+      "dev_score": 0.35,
+      "dev_correctness": 0.353,
+      "avg_in_tokens": 1236.1,
+      "instructions": "Rules:\n1. Use ONLY the sources. Cite every claim with its tag, e.g. [S2].\n2. Copy numbers, units and periods exactly as written in the source.\n3. If the sources do not contain the answer, reply exactly: \"I could not find evidence for this in the document collection.\"\n4. Answer in at most 3 sentences.",
+      "examples": []
+    },
+    {
+      "iteration": 1,
+      "diagnosis": "The system is either not accessing the correct documents or misinterpreting the questions, leading to incorrect or missing answers.",
+      "change": "Clarify document access and question interpretation. + 2 bootstrapped demos",
+      "accepted": true,
+      "dev_score": 0.4611,
+      "dev_correctness": 0.444,
+      "avg_in_tokens": 1342.1,
+      "instructions": "Rules:\n1. Use ONLY the sources. Cite every claim with its tag, e.g. [S2].\n2. Copy numbers, units and periods exactly as written in the source.\n3. If the sources do not contain the answer, reply exactly: 'I could not find evidence for this in the document collection.'\n4. Ensure you have access to the correct documents and interpret questions accurately.\n5. Answer in at most 3 sentences.",
+      "examples": [
+        {
+          "question": "What was the mean CPI headline inflation in 2025-26 according to Table II.3.2?",
+          "answer": "The mean CPI headline inflation in 2025-26 was 2.1%. [S2]"
+        },
+        {
+          "question": "In the Economic Survey's list of abbreviations, what does e-NWR stand for?",
+          "answer": "e-NWR stands for Electronic Negotiable Warehouse Receipt [S2]."
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "diagnosis": "The common cause is that the system is not searching the documents effectively or not accessing the correct documents.",
+      "change": "Clarify document access and search procedures. + 2 bootstrapped demos",
+      "accepted": false,
+      "dev_score": 0.425,
+      "dev_correctness": 0.441,
+      "avg_in_tokens": 1343.1,
+      "instructions": "Rules:\n1. Ensure access to the correct documents and interpret questions accurately [S1].\n2. Use ONLY the sources. Cite every claim with its tag, e.g. [S2].\n3. If the sources do not contain the answer, reply exactly: 'I could not find evidence for this in the document collection.'\n4. Copy numbers, units and periods exactly as written in the source.\n5. Answer in at most 3 sentences.",
+      "examples": [
+        {
+          "question": "What was the mean CPI headline inflation in 2025-26 according to Table II.3.2?",
+          "answer": "The mean CPI headline inflation in 2025-26 was 2.1%. [S2]"
+        },
+        {
+          "question": "In the Economic Survey's list of abbreviations, what does e-NWR stand for?",
+          "answer": "e-NWR stands for Electronic Negotiable Warehouse Receipt [S2]."
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "diagnosis": "The common cause is that the system is not searching the documents effectively or is missing relevant documents.",
+      "change": "Clarify the need to thoroughly search all provided documents. + 2 bootstrapped demos",
+      "accepted": true,
+      "dev_score": 0.4806,
+      "dev_correctness": 0.472,
+      "avg_in_tokens": 1342.1,
+      "instructions": "Rules:\n1. Use ONLY the sources. Cite every claim with its tag, e.g. [S2].\n2. Copy numbers, units and periods exactly as written in the source.\n3. If the sources do not contain the answer, reply exactly: 'I could not find evidence for this in the document collection.'\n4. Ensure you have thoroughly searched all provided documents and interpreted questions accurately.\n5. Answer in at most 3 sentences.",
+      "examples": [
+        {
+          "question": "What was the mean CPI headline inflation in 2025-26 according to Table II.3.2?",
+          "answer": "The mean CPI headline inflation in 2025-26 was 2.1%. [S2]"
+        },
+        {
+          "question": "In the Economic Survey's list of abbreviations, what does e-NWR stand for?",
+          "answer": "e-NWR stands for Electronic Negotiable Warehouse Receipt [S2]."
+        }
+      ]
+    }
+  ],
+  "best_dev_score": 0.4806,
+  "test_baseline": {
+    "score": 0.4781,
+    "variant": "optimized",
+    "n": 16,
+    "correctness": 0.536,
+    "faithfulness": 0.571,
+    "keyword_recall": 0.354,
+    "citation_acc": 0.438,
+    "avg_in_tokens": 1225.4,
+    "avg_out_tokens": 45.5,
+    "p50_s": 101.55,
+    "p95_s": 156.574,
+    "refusals_or_blocked": 3,
+    "corr_text": 0.667,
+    "corr_table": 0.667,
+    "corr_image": 0.3
+  },
+  "test_optimized": {
+    "score": 0.5406,
+    "variant": "optimized",
+    "n": 16,
+    "correctness": 0.531,
+    "faithfulness": 0.562,
+    "keyword_recall": 0.448,
+    "citation_acc": 0.562,
+    "avg_in_tokens": 1331.4,
+    "avg_out_tokens": 38.4,
+    "p50_s": 96.158,
+    "p95_s": 145.185,
+    "refusals_or_blocked": 1,
+    "corr_text": 0.75,
+    "corr_table": 0.6,
+    "corr_image": 0.2
+  },
+  "final_prompt": {
+    "instructions": "Rules:\n1. Use ONLY the sources. Cite every claim with its tag, e.g. [S2].\n2. Copy numbers, units and periods exactly as written in the source.\n3. If the sources do not contain the answer, reply exactly: 'I could not find evidence for this in the document collection.'\n4. Ensure you have thoroughly searched all provided documents and interpreted questions accurately.\n5. Answer in at most 3 sentences.",
+    "examples": [
+      {
+        "question": "What was the mean CPI headline inflation in 2025-26 according to Table II.3.2?",
+        "answer": "The mean CPI headline inflation in 2025-26 was 2.1%. [S2]"
+      },
+      {
+        "question": "In the Economic Survey's list of abbreviations, what does e-NWR stand for?",
+        "answer": "e-NWR stands for Electronic Negotiable Warehouse Receipt [S2]."
+      }
+    ]
+  }
+}
