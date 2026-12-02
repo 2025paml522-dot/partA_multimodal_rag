@@ -54,4 +54,4 @@ guardrails:
   rate_limit_per_min: 12            # token bucket per session (DoS)
   max_concurrent: 2
   output_policy: strict             # strict = replace an uncited/ungrounded answer with a refusal; flag = keep + mark
-  max_source_chars: 800            # each retrieved chunk is truncated to this before prompting
+  max_source_chars: 700            # each retrieved chunk is truncated to this before prompting

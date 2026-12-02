@@ -1,0 +1,196 @@
+[
+  {
+    "query": "According to Table I.4, what was the year-on-year growth of non-food bank credit in Q3 FY26?",
+    "answer": "I could not find evidence for this in the document collection, so I can't answer it reliably.",
+    "cited": [],
+    "sources": [
+      {
+        "tag": "S1",
+        "doc_id": "echap01",
+        "page": 13,
+        "modality": "table",
+        "doc_type": "other",
+        "publisher": "MoF",
+        "year": 0,
+        "section": "GDP remains steady",
+        "chunk_id": "echap01|p13|table|structure|0",
+        "snippet": "Table: Table I.4: High-frequency indicators signalling firming investment momentum (YoY growth, per cent)\n| Indicators | Q1 FY26 | Q2 FY26 | Q3 FY26 | Monthly Avg YoY |\n|---|---|---|---|---|\n|  |  |  "
+      },
+      {
+        "tag": "S2",
+        "doc_id": "01APPENDIX290526BC1511C0F6CA40ACAD682FC73CDEA05D",
+        "page": 1,
+        "modality": "table",
+        "doc_type": "other",
+        "publisher": "other",
+        "year": 2025,
+        "section": "",
+        "chunk_id": "01APPENDIX290526BC1511C0F6CA40ACAD682FC73CDEA05D|p1|table|structure|0",
+        "snippet": "Table:\n| Item | Average 2003-04 to 2007-08 (5 years) | Average 2009-10 to 2013-14 (5 years) | Average 2014-15 to 2018-19 (5 years) | 2023-24 | 2024-25 | 2025-26 |\n|---|---|---|---|---|---|---|\n| 1 | 2"
+      },
+      {
+        "tag": "S3",
+        "doc_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640",
+        "page": 14,
+        "modality": "text",
+        "doc_type": "bulletin_article",
+        "publisher": "RBI",
+        "year": 2026,
+        "section": "Private Non-Financial Companies",
+        "chunk_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640|p14|text|structure|5",
+        "snippet": "[Private Non-Financial Companies]\nChart III.7: Strong Sales Growth-Listed\nPrivate Non-Financial Companies\n(Y-o-y, per cent)\nNote : Data is based on results of 3,260 listed non-government non-financial"
+      },
+      {
+        "tag": "S4",
+        "doc_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640",
+        "page": 16,
+        "modality": "table",
+        "doc_type": "bulletin_article",
+        "publisher": "RBI",
+        "year": 2026,
+        "section": "(Per cent) a. Operating Profit Growth",
+        "chunk_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640|p16|table|structure|15",
+        "snippet": "Table: Table III.4: High Frequency Indicators for Industry Remained Resilient\n| Indicator | Oct-25 | Nov-25 | Dec-25 | Jan-26 | Feb-26 | Mar-26 | Apr-26 | May-26 | Jun-26 | Jul-26 | Aug-26 | Sep-26 | "
+      }
+    ],
+    "input_tokens": 1237,
+    "output_tokens": 31,
+    "timing_s": {
+      "guard_in": 0.0013,
+      "retrieval": 2.8678,
+      "generation": 25.7215,
+      "guard_out": 0.0006,
+      "total": 28.5913
+    }
+  },
+  {
+    "query": "According to Chart XIV.6, what share of startups focused on curating AI training data are in India?",
+    "answer": "I could not find evidence for this in the document collection, so I can't answer it reliably.",
+    "cited": [],
+    "sources": [
+      {
+        "tag": "S1",
+        "doc_id": "echap14",
+        "page": 16,
+        "modality": "image",
+        "doc_type": "other",
+        "publisher": "NSE",
+        "year": 0,
+        "section": "2%",
+        "chunk_id": "echap14|p16|image|structure|0",
+        "snippet": "[Chart] Chart XIV.6: Startups focused on curating training data are yet to\nText in image (OCR): adn Chart XIV.6: Startups focused on curating training data are yet to comeup at scale in India India 2%"
+      },
+      {
+        "tag": "S2",
+        "doc_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640",
+        "page": 14,
+        "modality": "image",
+        "doc_type": "bulletin_article",
+        "publisher": "RBI",
+        "year": 2026,
+        "section": "Private Non-Financial Companies",
+        "chunk_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640|p14|image|structure|0",
+        "snippet": "[Chart] Chart III.5: Progress of Rabi Sowing\nText in image (OCR): ChartI1.5:ProgressofRabi Sowing (Lakh hectares) 70 61.7 60 50.1 50 47.0 40 30 20 11.6 7.9 10 0 Wheat Rice Coarse cereals Cereals Pulse"
+      },
+      {
+        "tag": "S3",
+        "doc_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640",
+        "page": 14,
+        "modality": "image",
+        "doc_type": "bulletin_article",
+        "publisher": "RBI",
+        "year": 2026,
+        "section": "Private Non-Financial Companies",
+        "chunk_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640|p14|image|structure|1",
+        "snippet": "[Chart] Chart III.6: Lower Reservoir Position\nText in image (OCR): ChartIl1.6:LowerReservoirPosition (Percentoffullreservoirlevel) 120 100 78.9 80 73.6 70.4 61.6 60 53.3 38.6 40 20 Northern Eastern We"
+      },
+      {
+        "tag": "S4",
+        "doc_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640",
+        "page": 3,
+        "modality": "text",
+        "doc_type": "bulletin_article",
+        "publisher": "RBI",
+        "year": 2026,
+        "section": "contracted. Amongst major EMEs, India significantly",
+        "chunk_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640|p3|text|structure|3",
+        "snippet": "[contracted. Amongst major EMEs, India significantly]\nexpanded at a faster pace in AEs than in EMEs. 2 Major\nAEs, including the US, the UK, Japan, and the Eurozone,\nexpanded, while Australia, Canada a"
+      }
+    ],
+    "input_tokens": 755,
+    "output_tokens": 24,
+    "timing_s": {
+      "guard_in": 0.0001,
+      "retrieval": 2.196,
+      "generation": 12.175,
+      "guard_out": 0.0002,
+      "total": 14.3713
+    }
+  },
+  {
+    "query": "How much did the Government plan to borrow through dated securities in H2 2026-27?",
+    "answer": "The Government of India planned to borrow ₹ 7.86 lakh crore through dated securities during H2:2026-27, as announced in [S1].",
+    "cited": [
+      "S1"
+    ],
+    "sources": [
+      {
+        "tag": "S1",
+        "doc_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640",
+        "page": 11,
+        "modality": "text",
+        "doc_type": "bulletin_article",
+        "publisher": "RBI",
+        "year": 2026,
+        "section": "Table III.3: Employment Indicators",
+        "chunk_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640|p11|text|structure|3",
+        "snippet": "[Table III.3: Employment Indicators]\n13 The Government of India as part of its annual market borrowing programme, announced to borrow ₹ 7.86 lakh crore through dated securities during H2:2026-27, whic"
+      },
+      {
+        "tag": "S2",
+        "doc_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640",
+        "page": 12,
+        "modality": "text",
+        "doc_type": "bulletin_article",
+        "publisher": "RBI",
+        "year": 2026,
+        "section": "*: Data for 2026 is as on October 30, 2026. Source : Bloomberg.",
+        "chunk_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640|p12|text|structure|3",
+        "snippet": "[*: Data for 2026 is as on October 30, 2026. Source : Bloomberg.]\nChart III.2: Sovereign Green Bonds (SGrBs)\nb. Maturity Tenors (As at end-October 2026, share in per cent) a. Cumulative Outstanding Am"
+      },
+      {
+        "tag": "S3",
+        "doc_id": "07PUBLICDEBT29052683B1B49445084A7299B39316F28D2DF5",
+        "page": 5,
+        "modality": "text",
+        "doc_type": "other",
+        "publisher": "RBI",
+        "year": 2026,
+        "section": "dated securities of tenors other than 10 years,",
+        "chunk_id": "07PUBLICDEBT29052683B1B49445084A7299B39316F28D2DF5|p5|text|structure|1",
+        "snippet": "[dated securities of tenors other than 10 years,]\nof SGS issuances over comparable maturity of\nthe central government securities increased to\n50 bps in 2025-26 from 30 bps in the previous\nyear. In 202"
+      },
+      {
+        "tag": "S4",
+        "doc_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640",
+        "page": 12,
+        "modality": "image",
+        "doc_type": "bulletin_article",
+        "publisher": "RBI",
+        "year": 2026,
+        "section": "Source: DGCI&S; and PIB.",
+        "chunk_id": "01ART251120262D0A0E09158A40FBABE37BEE6618B640|p12|image|structure|0",
+        "snippet": "[Chart] Chart III.2: Sovereign Green Bonds (SGrBs)\nText in image (OCR): Chart III.2: Sovereign Green Bonds (SGrBs) a.CumulativeOutstandingAmount b.Maturity Tenors (As at end-October 2026,share in per "
+      }
+    ],
+    "input_tokens": 923,
+    "output_tokens": 38,
+    "timing_s": {
+      "guard_in": 0.0001,
+      "retrieval": 2.1496,
+      "generation": 15.3182,
+      "guard_out": 0.0056,
+      "total": 17.4734
+    }
+  }
+]

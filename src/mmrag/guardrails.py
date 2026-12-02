@@ -103,7 +103,7 @@ def output_check(answer: str, sources: list[dict]) -> dict:
     t0 = time.perf_counter()
     res = {"ok": True, "issues": [], "answer": answer}
     is_refusal = bool(re.search(r"(could not find|don't have enough|not (found|available) in the (documents|context)|no evidence|cannot answer)", answer, re.I))
-    cited = set(re.findall(r"\[(S\d+)\]", answer))
+    cited = set(re.findall(r"\bS\d+\b", " ".join(re.findall(r"[\[\(]\s*S\d+(?:\s*[,;]\s*S\d+)*\s*[\]\)]", answer))))
     valid = {s["tag"] for s in sources}
     if not is_refusal:
         if not cited:

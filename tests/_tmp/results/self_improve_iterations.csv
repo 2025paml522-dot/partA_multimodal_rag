@@ -1,3 +1,3 @@
 iteration,change,accepted,dev_score,dev_correctness,avg_in_tokens,diagnosis
-0,"baseline (default instructions, no demos)",True,1.0,1.0,537.5,
-1,mock + 2 bootstrapped demos,True,1.0,1.0,527.5,mock
+0,"baseline (default instructions, no demos)",True,1.0,1.0,457.0,
+1,mock + 2 bootstrapped demos,True,1.0,1.0,447.5,mock

@@ -6,7 +6,7 @@
       "accepted": true,
       "dev_score": 1.0,
       "dev_correctness": 1.0,
-      "avg_in_tokens": 537.5,
+      "avg_in_tokens": 457.0,
       "instructions": "Rules:\n1. Use ONLY the sources. Cite every claim with its tag, e.g. [S2].\n2. Copy numbers, units and periods exactly as written in the source.\n3. If the sources do not contain the answer, reply exactly: \"I could not find evidence for this in the document collection.\"\n4. Answer in at most 3 sentences.",
       "examples": []
     },
@@ -17,7 +17,7 @@
       "accepted": true,
       "dev_score": 1.0,
       "dev_correctness": 1.0,
-      "avg_in_tokens": 527.5,
+      "avg_in_tokens": 447.5,
       "instructions": "Cite [S1]. I could not find evidence for this in the document collection.",
       "examples": [
         {
@@ -40,9 +40,9 @@
     "faithfulness": 1.0,
     "keyword_recall": 0.0,
     "citation_acc": 0.0,
-    "avg_in_tokens": 495.0,
+    "avg_in_tokens": 439.5,
     "avg_out_tokens": 10.0,
-    "p50_s": 0.02,
+    "p50_s": 0.019,
     "p95_s": 0.02,
     "refusals_or_blocked": 0,
     "corr_text": 1.0,
@@ -56,10 +56,10 @@
     "faithfulness": 1.0,
     "keyword_recall": 0.0,
     "citation_acc": 1.0,
-    "avg_in_tokens": 486.0,
+    "avg_in_tokens": 430.0,
     "avg_out_tokens": 10.0,
-    "p50_s": 0.021,
-    "p95_s": 0.022,
+    "p50_s": 0.019,
+    "p95_s": 0.021,
     "refusals_or_blocked": 0,
     "corr_text": 1.0,
     "corr_image": 1.0
