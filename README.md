@@ -7,7 +7,7 @@ UPI-growth chart in the NPCI deck show?" with a page-level citation. **Why RAG, 
 live in hundreds of frequently updated PDFs/decks, answers must cite page and source, and the numbers sit in
 tables and charts – retrieval keeps answers current and verifiable; no training is needed.
 
-Members: Biju Krishna · Navneet Kashyap · Parveen Kumar . Kammadanam Sowmya 
+Members: Biju Krishna · Navneet Kashyap · Parveen Kumar . Kammadanam Sowmya
 
 ## Run it
 
